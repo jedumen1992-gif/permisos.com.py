@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Castigos</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+
+        /* =========================
+           LOGIN
+        ========================= */
+
+        .login-container {
+            width: 100%;
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #eef1f5;
+        }
+
+        .login-box {
+            width: 380px;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .login-box h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .login-box p {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+
+            font-weight: bold;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            font-size: 15px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #007bff;
+        }
+
+        .login-button {
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: #007bff;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background: #0069d9;
+        }
+
+
+        /* =========================
+           SISTEMA
+        ========================= */
+
+        .sistema {
+            display: none;
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           MENU LATERAL
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 250px;
+
+            height: 100vh;
+
+            background: #1f2937;
+
+            color: white;
+        }
+
+        .sidebar-header {
+            height: 65px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 22px;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .menu {
+            list-style: none;
+
+            padding: 20px 12px;
+        }
+
+        .menu li {
+            margin-bottom: 8px;
+        }
+
+        .menu a {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 13px 15px;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #007bff;
+        }
+
+        .icon {
+            width: 22px;
+
+            text-align: center;
+
+            font-size: 18px;
+        }
+
+
+        /* =========================
+           CONTENIDO
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 65px;
+
+            background: white;
+
+            border-bottom: 1px solid #ddd;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 25px;
+        }
+
+        .topbar h2 {
+            color: #333;
+
+            font-size: 20px;
+        }
+
+        .logout {
+            border: none;
+
+            background: #dc3545;
+
+            color: white;
+
+            padding: 9px 15px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+        .logout:hover {
+            background: #c82333;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+
+        /* =========================
+           TARJETA
+        ========================= */
+
+        .card {
+            background: white;
+
+            border-radius: 10px;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 25px;
+
+            border-bottom: 1px solid #ddd;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .card-header h1 {
+            font-size: 22px;
+
+            color: #333;
+        }
+
+        .card-header p {
+            margin-top: 5px;
+
+            color: #777;
+        }
+
+
+        /* =========================
+           BOTON AGREGAR
+        ========================= */
+
+        .btn-agregar {
+            border: none;
+
+            background: #007bff;
+
+            color: white;
+
+            padding: 11px 17px;
+
+            border-radius: 6px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            white-space: nowrap;
+        }
+
+        .btn-agregar:hover {
+            background: #0069d9;
+        }
+
+
+        /* =========================
+           TABLA
+        ========================= */
+
+        .table-container {
+            padding: 25px;
+
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f1f3f5;
+        }
+
+        th {
+            padding: 15px;
+
+            text-align: left;
+
+            color: #444;
+
+            font-size: 14px;
+
+            border-bottom: 2px solid #ddd;
+
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px;
+
+            border-bottom: 1px solid #eee;
+
+            color: #555;
+
+            vertical-align: top;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+
+        /* =========================
+           ESTADO
+        ========================= */
+
+        .estado-actual {
+            display: inline-block;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            background: #fff3cd;
+
+            color: #856404;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+        .estado-finalizado {
+            background: #d4edda;
+
+            color: #155724;
+        }
+
+        .estado-anulado {
+            background: #f8d7da;
+
+            color: #721c24;
+        }
+
+
+        /* =========================
+           SELECTOR DE ESTADO
+        ========================= */
+
+        .estado-select {
+            padding: 8px 10px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 5px;
+
+            background: white;
+
+            cursor: pointer;
+
+            min-width: 145px;
+        }
+
+        .estado-select:focus {
+            outline: none;
+
+            border-color: #007bff;
+        }
+
+
+        /* =========================
+           CAMBIO DE ESTADO
+        ========================= */
+
+        .cambio-estado {
+            display: none;
+
+            margin-top: 10px;
+
+            padding: 15px;
+
+            background: #f8f9fa;
+
+            border: 1px solid #ddd;
+
+            border-radius: 7px;
+
+            min-width: 280px;
+        }
+
+        .cambio-estado.mostrar {
+            display: block;
+        }
+
+        .cambio-estado strong {
+            display: block;
+
+            margin-bottom: 10px;
+
+            color: #333;
+        }
+
+        .nuevo-estado {
+            color: #007bff;
+        }
+
+        .confirmar-box {
+            margin-top: 12px;
+
+            padding: 12px;
+
+            background: #fff3cd;
+
+            border: 1px solid #ffeeba;
+
+            border-radius: 6px;
+        }
+
+        .confirmar-box p {
+            margin-bottom: 10px;
+
+            color: #856404;
+
+            font-size: 14px;
+        }
+
+        .botones-confirmacion {
+            display: flex;
+
+            gap: 8px;
+        }
+
+        .btn-confirmar {
+            border: none;
+
+            padding: 8px 12px;
+
+            background: #28a745;
+
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+        .btn-cancelar {
+            border: none;
+
+            padding: 8px 12px;
+
+            background: #6c757d;
+
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           OBSERVACION
+        ========================= */
+
+        .observacion-box {
+            display: none;
+
+            margin-top: 12px;
+        }
+
+        .observacion-box.mostrar {
+            display: block;
+        }
+
+        .observacion-box label {
+            display: block;
+
+            margin-bottom: 6px;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+            color: #444;
+        }
+
+        .observacion-box textarea {
+            width: 100%;
+
+            min-height: 75px;
+
+            resize: vertical;
+
+            padding: 9px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 5px;
+
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+        .btn-guardar {
+            border: none;
+
+            padding: 9px 14px;
+
+            background: #007bff;
+
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .btn-guardar:hover {
+            background: #0069d9;
+        }
+
+
+        /* =========================
+           MENSAJE
+        ========================= */
+
+        .mensaje {
+            display: none;
+
+            margin: 20px 25px 0;
+
+            padding: 12px 15px;
+
+            background: #d4edda;
+
+            color: #155724;
+
+            border: 1px solid #c3e6cb;
+
+            border-radius: 6px;
+        }
+
+        .mensaje.mostrar {
+            display: block;
+        }
+
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+
+            z-index: 1000;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0,0,0,0.5);
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+        }
+
+        .modal.mostrar {
+            display: flex;
+        }
+
+        .modal-contenido {
+            width: 100%;
+
+            max-width: 500px;
+
+            background: white;
+
+            border-radius: 10px;
+
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 18px 22px;
+
+            background: #007bff;
+
+            color: white;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 19px;
+        }
+
+        .cerrar-modal {
+            border: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-footer {
+            padding: 15px 25px;
+
+            border-top: 1px solid #ddd;
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+        }
+
+        .btn-modal-cancelar {
+            border: none;
+
+            padding: 10px 16px;
+
+            background: #6c757d;
+
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+        .btn-modal-guardar {
+            border: none;
+
+            padding: 10px 16px;
+
+            background: #28a745;
+
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .card-header {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+            .table-container {
+                padding: 15px;
+            }
+
+            table {
+                min-width: 900px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+    <!-- =================================
+         LOGIN
+    ================================== -->
+
+    <div class="login-container" id="login">
+
+        <div class="login-box">
+
+            <h1>Sistema de Castigos</h1>
+
+            <p>Inicio de sesión</p>
+
+
+            <div class="form-group">
+
+                <label for="usuario">
+                    Usuario
+                </label>
+
+                <input
+                    type="text"
+                    id="usuario"
+                    placeholder="Ingrese su usuario"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Ingrese su contraseña"
+                >
+
+            </div>
+
+
+            <button
+                class="login-button"
+                onclick="entrar()"
+            >
+                INICIAR SESIÓN
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         SISTEMA
+    ================================== -->
+
+    <div class="sistema" id="sistema">
+
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                MI SISTEMA
+            </div>
+
+
+            <ul class="menu">
+
+                <li>
+
+                    <a
+                        class="active"
+                        onclick="mostrarCastigos()"
+                    >
+
+                        <span class="icon">
+                            ⚠
+                        </span>
+
+                        CASTIGOS
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </aside>
+
+
+
+        <!-- CONTENIDO -->
+
+        <main class="main">
+
+
+            <header class="topbar">
+
+                <h2 id="titulo">
+                    Castigos
+                </h2>
+
+
+                <button
+                    class="logout"
+                    onclick="cerrarSesion()"
+                >
+                    CERRAR SESIÓN
+                </button>
+
+            </header>
+
+
+
+            <section class="content">
+
+
+                <div class="card">
+
+
+                    <!-- ENCABEZADO -->
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h1>
+                                Castigos
+                            </h1>
+
+                            <p>
+                                Registros de castigos
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            class="btn-agregar"
+                            onclick="abrirModal()"
+                        >
+                            + AGREGAR CASTIGO
+                        </button>
+
+                    </div>
+
+
+
+                    <div
+                        class="mensaje"
+                        id="mensaje"
+                    ></div>
+
+
+
+                    <!-- TABLA -->
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        MOTIVO
+                                    </th>
+
+                                    <th>
+                                        FECHA DE INICIO
+                                    </th>
+
+                                    <th>
+                                        FECHA DE FIN
+                                    </th>
+
+                                    <th>
+                                        ESTADO
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="tablaCastigos">
+
+
+                                <!-- REGISTRO 1 -->
+
+                                <tr>
+
+                                    <td>
+                                        Hice desastre en la escuela C.T.P.I.
+                                    </td>
+
+                                    <td>
+                                        24/08/2026
+                                    </td>
+
+                                    <td>
+                                        25/08/2026
+                                    </td>
+
+                                    <td>
+
+                                        <span
+                                            class="estado-actual"
+                                            id="estado-1"
+                                        >
+                                            EN CURSO
+                                        </span>
+
+                                        <br>
+
+                                        <select
+                                            class="estado-select"
+                                            onchange="seleccionarEstado(1, this.value)"
+                                        >
+
+                                            <option value="">
+                                                Cambiar estado...
+                                            </option>
+
+                                            <option value="EN CURSO">
+                                                EN CURSO
+                                            </option>
+
+                                            <option value="FINALIZADO">
+                                                FINALIZADO
+                                            </option>
+
+                                            <option value="ANULADO">
+                                                ANULADO
+                                            </option>
+
+                                        </select>
+
+
+                                        <div
+                                            class="cambio-estado"
+                                            id="cambio-1"
+                                        >
+
+                                            <strong>
+                                                Confirmar cambio a:
+                                                <span
+                                                    class="nuevo-estado"
+                                                    id="nuevo-1"
+                                                ></span>
+                                            </strong>
+
+
+                                            <div class="confirmar-box">
+
+                                                <p>
+                                                    ¿Está seguro que desea cambiar el estado de este castigo?
+                                                </p>
+
+
+                                                <div class="botones-confirmacion">
+
+                                                    <button
+                                                        class="btn-confirmar"
+                                                        onclick="confirmarEstado(1)"
+                                                    >
+                                                        CONFIRMAR
+                                                    </button>
+
+                                                    <button
+                                                        class="btn-cancelar"
+                                                        onclick="cancelarEstado(1)"
+                                                    >
+                                                        CANCELAR
+                                                    </button>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <div
+                                                class="observacion-box"
+                                                id="observacion-1"
+                                            >
+
+                                                <label>
+                                                    OBSERVACIÓN DEL CAMBIO
+                                                </label>
+
+                                                <textarea
+                                                    id="texto-1"
+                                                    placeholder="Escriba la observación del cambio de estado..."
+                                                ></textarea>
+
+                                                <button
+                                                    class="btn-guardar"
+                                                    onclick="guardarCambio(1)"
+                                                >
+                                                    GUARDAR CAMBIO
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+
+
+                                <!-- REGISTRO 2 -->
+
+                                <tr>
+
+                                    <td>
+                                        | Superlibro | RCC |
+                                    </td>
+
+                                    <td>
+                                        dd/mm/aaaa
+                                    </td>
+
+                                    <td>
+                                        dd/mm/aaaa
+                                    </td>
+
+                                    <td>
+
+                                        <span
+                                            class="estado-actual"
+                                            id="estado-2"
+                                        >
+                                            EN CURSO
+                                        </span>
+
+                                        <br>
+
+                                        <select
+                                            class="estado-select"
+                                            onchange="seleccionarEstado(2, this.value)"
+                                        >
+
+                                            <option value="">
+                                                Cambiar estado...
+                                            </option>
+
+                                            <option value="EN CURSO">
+                                                EN CURSO
+                                            </option>
+
+                                            <option value="FINALIZADO">
+                                                FINALIZADO
+                                            </option>
+
+                                            <option value="ANULADO">
+                                                ANULADO
+                                            </option>
+
+                                        </select>
+
+
+                                        <div
+                                            class="cambio-estado"
+                                            id="cambio-2"
+                                        >
+
+                                            <strong>
+                                                Confirmar cambio a:
+                                                <span
+                                                    class="nuevo-estado"
+                                                    id="nuevo-2"
+                                                ></span>
+                                            </strong>
+
+
+                                            <div class="confirmar-box">
+
+                                                <p>
+                                                    ¿Está seguro que desea cambiar el estado de este castigo?
+                                                </p>
+
+
+                                                <div class="botones-confirmacion">
+
+                                                    <button
+                                                        class="btn-confirmar"
+                                                        onclick="confirmarEstado(2)"
+                                                    >
+                                                        CONFIRMAR
+                                                    </button>
+
+                                                    <button
+                                                        class="btn-cancelar"
+                                                        onclick="cancelarEstado(2)"
+                                                    >
+                                                        CANCELAR
+                                                    </button>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <div
+                                                class="observacion-box"
+                                                id="observacion-2"
+                                            >
+
+                                                <label>
+                                                    OBSERVACIÓN DEL CAMBIO
+                                                </label>
+
+                                                <textarea
+                                                    id="texto-2"
+                                                    placeholder="Escriba la observación del cambio de estado..."
+                                                ></textarea>
+
+                                                <button
+                                                    class="btn-guardar"
+                                                    onclick="guardarCambio(2)"
+                                                >
+                                                    GUARDAR CAMBIO
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+
+
+                                <!-- REGISTRO 3 -->
+
+                                <tr>
+
+                                    <td>
+                                        | Superlibro | RCC |
+                                    </td>
+
+                                    <td>
+                                        dd/mm/aaaa
+                                    </td>
+
+                                    <td>
+                                        dd/mm/aaaa
+                                    </td>
+
+                                    <td>
+
+                                        <span
+                                            class="estado-actual"
+                                            id="estado-3"
+                                        >
+                                            EN CURSO
+                                        </span>
+
+                                        <br>
+
+                                        <select
+                                            class="estado-select"
+                                            onchange="seleccionarEstado(3, this.value)"
+                                        >
+
+                                            <option value="">
+                                                Cambiar estado...
+                                            </option>
+
+                                            <option value="EN CURSO">
+                                                EN CURSO
+                                            </option>
+
+                                            <option value="FINALIZADO">
+                                                FINALIZADO
+                                            </option>
+
+                                            <option value="ANULADO">
+                                                ANULADO
+                                            </option>
+
+                                        </select>
+
+
+                                        <div
+                                            class="cambio-estado"
+                                            id="cambio-3"
+                                        >
+
+                                            <strong>
+                                                Confirmar cambio a:
+                                                <span
+                                                    class="nuevo-estado"
+                                                    id="nuevo-3"
+                                                ></span>
+                                            </strong>
+
+
+                                            <div class="confirmar-box">
+
+                                                <p>
+                                                    ¿Está seguro que desea cambiar el estado de este castigo?
+                                                </p>
+
+
+                                                <div class="botones-confirmacion">
+
+                                                    <button
+                                                        class="btn-confirmar"
+                                                        onclick="confirmarEstado(3)"
+                                                    >
+                                                        CONFIRMAR
+                                                    </button>
+
+                                                    <button
+                                                        class="btn-cancelar"
+                                                        onclick="cancelarEstado(3)"
+                                                    >
+                                                        CANCELAR
+                                                    </button>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <div
+                                                class="observacion-box"
+                                                id="observacion-3"
+                                            >
+
+                                                <label>
+                                                    OBSERVACIÓN DEL CAMBIO
+                                                </label>
+
+                                                <textarea
+                                                    id="texto-3"
+                                                    placeholder="Escriba la observación del cambio de estado..."
+                                                ></textarea>
+
+                                                <button
+                                                    class="btn-guardar"
+                                                    onclick="guardarCambio(3)"
+                                                >
+                                                    GUARDAR CAMBIO
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+
+
+                                <!-- REGISTRO 4 -->
+
+                                <tr>
+
+                                    <td>
+                                        | Superlibro | RCC |
+                                    </td>
+
+                                    <td>
+                                        dd/mm/aaaa
+                                    </td>
+
+                                    <td>
+                                        dd/mm/aaaa
+                                    </td>
+
+                                    <td>
+
+                                        <span
+                                            class="estado-actual"
+                                            id="estado-4"
+                                        >
+                                            EN CURSO
+                                        </span>
+
+                                        <br>
+
+                                        <select
+                                            class="estado-select"
+                                            onchange="seleccionarEstado(4, this.value)"
+                                        >
+
+                                            <option value="">
+                                                Cambiar estado...
+                                            </option>
+
+                                            <option value="EN CURSO">
+                                                EN CURSO
+                                            </option>
+
+                                            <option value="FINALIZADO">
+                                                FINALIZADO
+                                            </option>
+
+                                            <option value="ANULADO">
+                                                ANULADO
+                                            </option>
+
+                                        </select>
+
+
+                                        <div
+                                            class="cambio-estado"
+                                            id="cambio-4"
+                                        >
+
+                                            <strong>
+                                                Confirmar cambio a:
+                                                <span
+                                                    class="nuevo-estado"
+                                                    id="nuevo-4"
+                                                ></span>
+                                            </strong>
+
+
+                                            <div class="confirmar-box">
+
+                                                <p>
+                                                    ¿Está seguro que desea cambiar el estado de este castigo?
+                                                </p>
+
+
+                                                <div class="botones-confirmacion">
+
+                                                    <button
+                                                        class="btn-confirmar"
+                                                        onclick="confirmarEstado(4)"
+                                                    >
+                                                        CONFIRMAR
+                                                    </button>
+
+                                                    <button
+                                                        class="btn-cancelar"
+                                                        onclick="cancelarEstado(4)"
+                                                    >
+                                                        CANCELAR
+                                                    </button>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <div
+                                                class="observacion-box"
+                                                id="observacion-4"
+                                            >
+
+                                                <label>
+                                                    OBSERVACIÓN DEL CAMBIO
+                                                </label>
+
+                                                <textarea
+                                                    id="texto-4"
+                                                    placeholder="Escriba la observación del cambio de estado..."
+                                                ></textarea>
+
+                                                <button
+                                                    class="btn-guardar"
+                                                    onclick="guardarCambio(4)"
+                                                >
+                                                    GUARDAR CAMBIO
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+
+
+                                <!-- REGISTRO 5 -->
+
+                                <tr>
+
+                                    <td>
+                                        | Superlibro | RCC |
+                                    </td>
+
+                                    <td>
+                                        dd/mm/aaaa
+                                    </td>
+
+                                    <td>
+                                        dd/mm/aaaa
+                                    </td>
+
+                                    <td>
+
+                                        <span
+                                            class="estado-actual"
+                                            id="estado-5"
+                                        >
+                                            EN CURSO
+                                        </span>
+
+                                        <br>
+
+                                        <select
+                                            class="estado-select"
+                                            onchange="seleccionarEstado(5, this.value)"
+                                        >
+
+                                            <option value="">
+                                                Cambiar estado...
+                                            </option>
+
+                                            <option value="EN CURSO">
+                                                EN CURSO
+                                            </option>
+
+                                            <option value="FINALIZADO">
+                                                FINALIZADO
+                                            </option>
+
+                                            <option value="ANULADO">
+                                                ANULADO
+                                            </option>
+
+                                        </select>
+
+
+                                        <div
+                                            class="cambio-estado"
+                                            id="cambio-5"
+                                        >
+
+                                            <strong>
+                                                Confirmar cambio a:
+                                                <span
+                                                    class="nuevo-estado"
+                                                    id="nuevo-5"
+                                                ></span>
+                                            </strong>
+
+
+                                            <div class="confirmar-box">
+
+                                                <p>
+                                                    ¿Está seguro que desea cambiar el estado de este castigo?
+                                                </p>
+
+
+                                                <div class="botones-confirmacion">
+
+                                                    <button
+                                                        class="btn-confirmar"
+                                                        onclick="confirmarEstado(5)"
+                                                    >
+                                                        CONFIRMAR
+                                                    </button>
+
+                                                    <button
+                                                        class="btn-cancelar"
+                                                        onclick="cancelarEstado(5)"
+                                                    >
+                                                        CANCELAR
+                                                    </button>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <div
+                                                class="observacion-box"
+                                                id="observacion-5"
+                                            >
+
+                                                <label>
+                                                    OBSERVACIÓN DEL CAMBIO
+                                                </label>
+
+                                                <textarea
+                                                    id="texto-5"
+                                                    placeholder="Escriba la observación del cambio de estado..."
+                                                ></textarea>
+
+                                                <button
+                                                    class="btn-guardar"
+                                                    onclick="guardarCambio(5)"
+                                                >
+                                                    GUARDAR CAMBIO
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =================================
+         MODAL AGREGAR CASTIGO
+    ================================== -->
+
+    <div
+        class="modal"
+        id="modalAgregar"
+    >
+
+        <div class="modal-contenido">
+
+
+            <div class="modal-header">
+
+                <h2>
+                    Agregar Castigo
+                </h2>
+
+                <button
+                    class="cerrar-modal"
+                    onclick="cerrarModal()"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form
+                onsubmit="agregarCastigo(event)"
+            >
+
+
+                <div class="modal-body">
+
+
+                    <!-- MOTIVO -->
+
+                    <div class="form-group">
+
+                        <label for="nuevoMotivo">
+                            Motivo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nuevoMotivo"
+                            placeholder="Ingrese el motivo"
+                        >
+
+                    </div>
+
+
+                    <!-- FECHA INICIO -->
+
+                    <div class="form-group">
+
+                        <label for="nuevaFechaInicio">
+                            Fecha de inicio
+                        </label>
+
+                        <input
+                            type="date"
+                            id="nuevaFechaInicio"
+                        >
+
+                    </div>
+
+
+                    <!-- FECHA FIN -->
+
+                    <div class="form-group">
+
+                        <label for="nuevaFechaFin">
+                            Fecha de fin
+                        </label>
+
+                        <input
+                            type="date"
+                            id="nuevaFechaFin"
+                        >
+
+                    </div>
+
+
+                    <!-- ESTADO -->
+
+                    <div class="form-group">
+
+                        <label for="nuevoEstado">
+                            Estado
+                        </label>
+
+                        <select id="nuevoEstado">
+
+                            <option value="EN CURSO">
+                                EN CURSO
+                            </option>
+
+                            <option value="FINALIZADO">
+                                FINALIZADO
+                            </option>
+
+                            <option value="ANULADO">
+                                ANULADO
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn-modal-cancelar"
+                        onclick="cerrarModal()"
+                    >
+                        CANCELAR
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="btn-modal-guardar"
+                    >
+                        GUARDAR CASTIGO
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script>
+
+        /*
+         * Contador para identificar
+         * los nuevos registros.
+         */
+
+        let contadorCastigos = 5;
+
+
+        /*
+         * Estados pendientes.
+         */
+
+        const estadosPendientes = {};
+
+
+        /* =========================
+           LOGIN
+        ========================= */
+
+        function entrar() {
+
+            document.getElementById("login").style.display = "none";
+
+            document.getElementById("sistema").style.display = "block";
+
+        }
+
+
+        /* =========================
+           CERRAR SESIÓN
+        ========================= */
+
+        function cerrarSesion() {
+
+            document.getElementById("sistema").style.display = "none";
+
+            document.getElementById("login").style.display = "flex";
+
+        }
+
+
+        /* =========================
+           CASTIGOS
+        ========================= */
+
+        function mostrarCastigos() {
+
+            document.getElementById("titulo").textContent = "Castigos";
+
+        }
+
+
+        /* =========================
+           ABRIR MODAL
+        ========================= */
+
+        function abrirModal() {
+
+            document
+                .getElementById("modalAgregar")
+                .classList.add("mostrar");
+
+        }
+
+
+        /* =========================
+           CERRAR MODAL
+        ========================= */
+
+        function cerrarModal() {
+
+            document
+                .getElementById("modalAgregar")
+                .classList.remove("mostrar");
+
+
+            document
+                .getElementById("nuevoMotivo")
+                .value = "";
+
+            document
+                .getElementById("nuevaFechaInicio")
+                .value = "";
+
+            document
+                .getElementById("nuevaFechaFin")
+                .value = "";
+
+            document
+                .getElementById("nuevoEstado")
+                .value = "EN CURSO";
+
+        }
+
+
+        /* =========================
+           AGREGAR CASTIGO
+        ========================= */
+
+        function agregarCastigo(event) {
+
+            event.preventDefault();
+
+
+            const motivo =
+                document
+                    .getElementById("nuevoMotivo")
+                    .value
+                    .trim();
+
+
+            const fechaInicio =
+                document
+                    .getElementById("nuevaFechaInicio")
+                    .value;
+
+
+            const fechaFin =
+                document
+                    .getElementById("nuevaFechaFin")
+                    .value;
+
+
+            const estado =
+                document
+                    .getElementById("nuevoEstado")
+                    .value;
+
+
+            /*
+             * Crear identificador.
+             */
+
+            contadorCastigos++;
+
+            const id = contadorCastigos;
+
+
+            /*
+             * Convertir fechas.
+             */
+
+            const fechaInicioMostrar =
+                convertirFecha(fechaInicio);
+
+
+            const fechaFinMostrar =
+                convertirFecha(fechaFin);
+
+
+            /*
+             * Crear nueva fila.
+             */
+
+            const fila =
+                document.createElement("tr");
+
+
+            fila.innerHTML = `
+
+                <td>
+                    ${escapeHTML(motivo)}
+                </td>
+
+                <td>
+                    ${fechaInicioMostrar}
+                </td>
+
+                <td>
+                    ${fechaFinMostrar}
+                </td>
+
+                <td>
+
+                    <span
+                        class="estado-actual"
+                        id="estado-${id}"
+                    >
+                        ${estado}
+                    </span>
+
+                    <br>
+
+                    <select
+                        class="estado-select"
+                        onchange="seleccionarEstado(${id}, this.value)"
+                    >
+
+                        <option value="">
+                            Cambiar estado...
+                        </option>
+
+                        <option value="EN CURSO">
+                            EN CURSO
+                        </option>
+
+                        <option value="FINALIZADO">
+                            FINALIZADO
+                        </option>
+
+                        <option value="ANULADO">
+                            ANULADO
+                        </option>
+
+                    </select>
+
+
+                    <div
+                        class="cambio-estado"
+                        id="cambio-${id}"
+                    >
+
+                        <strong>
+                            Confirmar cambio a:
+
+                            <span
+                                class="nuevo-estado"
+                                id="nuevo-${id}"
+                            ></span>
+
+                        </strong>
+
+
+                        <div class="confirmar-box">
+
+                            <p>
+                                ¿Está seguro que desea cambiar el estado de este castigo?
+                            </p>
+
+
+                            <div class="botones-confirmacion">
+
+                                <button
+                                    type="button"
+                                    class="btn-confirmar"
+                                    onclick="confirmarEstado(${id})"
+                                >
+                                    CONFIRMAR
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="btn-cancelar"
+                                    onclick="cancelarEstado(${id})"
+                                >
+                                    CANCELAR
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="observacion-box"
+                            id="observacion-${id}"
+                        >
+
+                            <label>
+                                OBSERVACIÓN DEL CAMBIO
+                            </label>
+
+                            <textarea
+                                id="texto-${id}"
+                                placeholder="Escriba la observación del cambio de estado..."
+                            ></textarea>
+
+
+                            <button
+                                type="button"
+                                class="btn-guardar"
+                                onclick="guardarCambio(${id})"
+                            >
+                                GUARDAR CAMBIO
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+            `;
+
+
+            document
+                .getElementById("tablaCastigos")
+                .appendChild(fila);
+
+
+            /*
+             * Cerrar modal.
+             */
+
+            cerrarModal();
+
+
+            /*
+             * Mostrar mensaje.
+             */
+
+            mostrarMensaje(
+                "El castigo fue agregado correctamente."
+            );
+
+        }
+
+
+        /* =========================
+           CONVERTIR FECHA
+        ========================= */
+
+        function convertirFecha(fecha) {
+
+            if (!fecha) {
+                return "";
+            }
+
+
+            const partes =
+                fecha.split("-");
+
+
+            return (
+                partes[2] +
+                "/" +
+                partes[1] +
+                "/" +
+                partes[0]
+            );
+
+        }
+
+
+        /* =========================
+           ESCAPAR HTML
+        ========================= */
+
+        function escapeHTML(texto) {
+
+            const div =
+                document.createElement("div");
+
+            div.textContent = texto;
+
+            return div.innerHTML;
+
+        }
+
+
+        /* =========================
+           SELECCIONAR ESTADO
+        ========================= */
+
+        function seleccionarEstado(id, nuevoEstado) {
+
+            if (nuevoEstado === "") {
+
+                document
+                    .getElementById("cambio-" + id)
+                    .classList.remove("mostrar");
+
+                return;
+            }
+
+
+            estadosPendientes[id] =
+                nuevoEstado;
+
+
+            document
+                .getElementById("nuevo-" + id)
+                .textContent =
+                nuevoEstado;
+
+
+            document
+                .getElementById("cambio-" + id)
+                .classList.add("mostrar");
+
+
+            document
+                .getElementById("observacion-" + id)
+                .classList.remove("mostrar");
+
+        }
+
+
+        /* =========================
+           CONFIRMAR ESTADO
+        ========================= */
+
+        function confirmarEstado(id) {
+
+            document
+                .getElementById("observacion-" + id)
+                .classList.add("mostrar");
+
+        }
+
+
+        /* =========================
+           CANCELAR CAMBIO
+        ========================= */
+
+        function cancelarEstado(id) {
+
+            delete estadosPendientes[id];
+
+
+            document
+                .getElementById("cambio-" + id)
+                .classList.remove("mostrar");
+
+
+            document
+                .getElementById("observacion-" + id)
+                .classList.remove("mostrar");
+
+
+            const selects =
+                document.querySelectorAll(
+                    ".estado-select"
+                );
+
+
+            selects.forEach(function(select) {
+
+                if (
+                    select.getAttribute("onchange") ===
+                    "seleccionarEstado(" +
+                    id +
+                    ", this.value)"
+                ) {
+
+                    select.value = "";
+
+                }
+
+            });
+
+        }
+
+
+        /* =========================
+           GUARDAR CAMBIO
+        ========================= */
+
+        function guardarCambio(id) {
+
+            const nuevoEstado =
+                estadosPendientes[id];
+
+
+            const observacion =
+                document
+                    .getElementById("texto-" + id)
+                    .value
+                    .trim();
+
+
+            if (!nuevoEstado) {
+                return;
+            }
+
+
+            if (!observacion) {
+
+                alert(
+                    "Debe ingresar una observación para guardar el cambio de estado."
+                );
+
+                return;
+
+            }
+
+
+            /*
+             * Cambiar estado visual.
+             */
+
+            const estado =
+                document.getElementById(
+                    "estado-" + id
+                );
+
+
+            estado.textContent =
+                nuevoEstado;
+
+
+            estado.classList.remove(
+                "estado-finalizado",
+                "estado-anulado"
+            );
+
+
+            if (
+                nuevoEstado ===
+                "FINALIZADO"
+            ) {
+
+                estado.classList.add(
+                    "estado-finalizado"
+                );
+
+            }
+            else if (
+                nuevoEstado ===
+                "ANULADO"
+            ) {
+
+                estado.classList.add(
+                    "estado-anulado"
+                );
+
+            }
+
+
+            /*
+             * Ocultar formulario.
+             */
+
+            document
+                .getElementById("cambio-" + id)
+                .classList.remove("mostrar");
+
+
+            document
+                .getElementById("observacion-" + id)
+                .classList.remove("mostrar");
+
+
+            /*
+             * Limpiar selector.
+             */
+
+            const selects =
+                document.querySelectorAll(
+                    ".estado-select"
+                );
+
+
+            selects.forEach(function(select) {
+
+                if (
+                    select.getAttribute("onchange") ===
+                    "seleccionarEstado(" +
+                    id +
+                    ", this.value)"
+                ) {
+
+                    select.value = "";
+
+                }
+
+            });
+
+
+            document
+                .getElementById("texto-" + id)
+                .value = "";
+
+
+            delete estadosPendientes[id];
+
+
+            /*
+             * Mostrar mensaje.
+             */
+
+            mostrarMensaje(
+                "El estado fue cambiado correctamente."
+            );
+
+        }
+
+
+        /* =========================
+           MENSAJE
+        ========================= */
+
+        function mostrarMensaje(texto) {
+
+            const mensaje =
+                document.getElementById("mensaje");
+
+
+            mensaje.textContent =
+                texto;
+
+
+            mensaje.classList.add("mostrar");
+
+
+            setTimeout(function() {
+
+                mensaje.classList.remove(
+                    "mostrar"
+                );
+
+            }, 4000);
+
+        }
+
+
+        /* =========================
+           CERRAR MODAL AL HACER CLICK
+           FUERA
+        ========================= */
+
+        document
+            .getElementById("modalAgregar")
+            .addEventListener(
+                "click",
+                function(event) {
+
+                    if (
+                        event.target ===
+                        this
+                    ) {
+
+                        cerrarModal();
+
+                    }
+
+                }
+            );
+
+    </script>
+
+</body>
+</html>
+```
